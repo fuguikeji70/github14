@@ -1,380 +1,706 @@
-<!DOCTYPE html>
-<html class="zyyo.net">
+<html>
 
-<head class="zyyo.net">
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>
-        苏松丶科技业务 </title>
-    <link rel="icon" href="./static/img/favicon.ico">
-    <meta name="description" content="苏松丶科技专注与房主">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="./skin/style.css">
+    <link rel="stylesheet" href="./skin/style_icon.css">
+    <link rel="stylesheet" href="./skin/index.css">
+    <title>和天下俱乐部</title>
     <meta name="keywords" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="stylesheet" href="./static/css/style.css">
+    <meta name="description" content="">
+    <link rel="icon" href="./skin/0544aa35b27947c89122b31183d19d04.webp" type="image/png">
+  <style>
+        /* 金色奢华背景 */
+        html {
+            background: linear-gradient(180deg, #2a1f0f 0%, #1a1208 50%, #0f0904 100%) !important;
+            min-height: 100vh;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #2a1f0f 0%, #1a1208 50%, #0f0904 100%) !important;
+            background-attachment: fixed !important;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* ===== 金币飘落效果（优化版，减少70%） ===== */
+        
+        .coins-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .coin {
+            position: absolute;
+            font-size: 24px;
+            animation: coin-fall linear infinite;
+            text-shadow: 0 0 10px rgba(255,215,0,0.8);
+            will-change: transform;
+        }
+        
+        /* 从20个减少到6个 */
+        .coin:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; }
+        .coin:nth-child(2) { left: 35%; animation-duration: 6s; animation-delay: 2s; }
+        .coin:nth-child(3) { left: 60%; animation-duration: 5.5s; animation-delay: 1s; }
+        .coin:nth-child(4) { left: 85%; animation-duration: 7s; animation-delay: 3s; }
+        .coin:nth-child(5) { left: 20%; animation-duration: 5s; animation-delay: 4s; }
+        .coin:nth-child(6) { left: 70%; animation-duration: 6s; animation-delay: 2.5s; }
+        
+        @keyframes coin-fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 50px)) rotate(720deg) scale(0.8);
+                opacity: 0.3;
+            }
+        }
+        
+        /* 金币闪光（从5个减少到1个） */
+        .coin-shine {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, rgba(255,215,0,0.8), transparent);
+            border-radius: 50%;
+            animation: shine-pulse 3s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        
+        .coin-shine:nth-child(1) { left: 50%; top: 30%; animation-delay: 0s; }
+        
+        @keyframes shine-pulse {
+            0%, 100% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+        
+        /* 金色粒子（从6个减少到2个） */
+        .gold-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .gold-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #ffd700;
+            animation: gold-float 12s infinite linear;
+            will-change: transform, opacity;
+        }
+        
+        .gold-particle:nth-child(1) { left: 25%; animation-delay: 0s; }
+        .gold-particle:nth-child(2) { left: 75%; animation-delay: 6s; }
+        
+        @keyframes gold-float {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+        
+        /* 金色光晕（保留） */
+        .gold-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* 彩带效果（从9个减少到3个） */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 6px;
+            height: 12px;
+            animation: confetti-fall 7s ease-in infinite;
+            will-change: transform;
+        }
+        
+        .confetti-piece:nth-child(1) { background: #ffd700; left: 20%; animation-delay: 0s; }
+        .confetti-piece:nth-child(2) { background: #ff6b6b; left: 50%; animation-delay: 3s; }
+        .confetti-piece:nth-child(3) { background: #4ecdc4; left: 80%; animation-delay: 1.5s; }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+        }
+        
+        /* ===== 页面结构 ===== */
+        
+        .page {
+            background: transparent !important;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+        }
+        
+        /* app-item 使用 bg3.webp */
+        .page .cont-box .app-list .app-item {
+            background: url("./images/bg3.webp") no-repeat !important;
+            background-size: 100% 100% !important;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .page .cont-box .notice-bar {
+            background: linear-gradient(90deg, #4a3a20 0%, #2a1f0f 100%) !important;
+            border: 1px solid rgba(212,175,55,0.3);
+            box-shadow: 0 0 15px rgba(212,175,55,0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* 快捷入口图片圆角 */
+        .page .cont-box .app-box a {
+            border-radius: 12px;
+            overflow: hidden;
+            display: block;
+            box-shadow: 0 0 15px rgba(255,215,0,0.3);
+            transition: all 0.3s;
+        }
+        .page .cont-box .app-box a:hover {
+            box-shadow: 0 0 25px rgba(255,215,0,0.5);
+            transform: scale(1.05);
+        }
+        .page .cont-box .app-box a img {
+            border-radius: 12px;
+            display: block;
+        }
+        
+        /* 文字颜色 */
+
+        /* 下载按钮金色效果 */
+.download-text {
+font-weight: 900;
+/* 纵向上下流金：top浅金→中间亮黄金→底部暗鎏金 */
+background: linear-gradient(to bottom, #fff8d2, #ffdd70, #c89c3c);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+-webkit-text-fill-color: transparent;
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+}
+        
+        /* 原有样式 */
+        .lang_radio { display: none; }
+        .lang_radio_img { vertical-align: unset !important; width: 13px !important; height: 13px !important; margin-top: 0px !important; cursor: pointer; margin-right: 3px !important; margin-top: 4px !important; display: inline; min-height: unset !important; min-width: unset !important; }
+        .marquee-container { width: 100%; overflow: hidden; white-space: nowrap; box-sizing: border-box; position: relative; }
+        .marquee { display: inline-block; padding-left: 10%; animation: marquee 25s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        .responsive-img { max-width: 100%; height: auto; }
+        
+        /* 客服链接 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { min-height: 100vh; position: relative; overflow-x: hidden; font-family: Arial, "Microsoft Yahei", sans-serif; }
+        .top-links { position: absolute; top: 3%; right: 3%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 40%; }
+        .bottom-link { position: fixed; top: 50%; right: 20px; transform: translateY(-50%); animation: float 2s ease-in-out infinite; z-index: 1000; }
+        .image-link { display: block; transition: all 0.3s ease; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); }
+        .image-link img { width: 150px; height: auto; border-radius: 8px; }
+        .image-link:hover { transform: scale(1.1); filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)); }
+        @keyframes float { 0%, 100% { transform: translateY(-50%) translateY(0); } 50% { transform: translateY(-50%) translateY(-10px); } }
+        @media (max-width: 768px) { .top-links { gap: 10px; max-width: 60%; } .bottom-link { right: 10px; } .bottom-link img { width: 100px !important; } }
+        @media (min-width: 1200px) { .top-links { gap: 20px; } }
+    </style>
+</head>
+<body>
+    <!-- 金币雨背景（优化版，减少70%） -->
+    <div class="coins-container">
+        <div class="coin">💰</div>
+        <div class="coin">🪙</div>
+        <div class="coin">💎</div>
+        <div class="coin">💰</div>
+        <div class="coin">🪙</div>
+        <div class="coin">💎</div>
+
+    </div>
+        <div class="coins-container">
+        <div class="coin">💰</div>
+        <div class="coin">🪙</div>
+        <div class="coin">💎</div>
+        <div class="coin">💰</div>
+        <div class="coin">🪙</div>
+        <div class="coin">💎</div>
+    </div>
+    
+    <div class="coin-shine"></div>
+    
+    <div class="gold-particles">
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+    </div>
+    
+    <div class="gold-glow"></div>
+    
+    <div class="confetti">
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+        <div class="confetti-piece"></div>
+    </div>
+
 
 </head>
-<style>
-    html {
-        --id: 2;
-        --name: 主题2;
-        --main_bg_color: url(../img/background.jpg);
-        --main_text_color: #000000;
-        --gradient: linear-gradient(120deg, #bd34fe, #e0321b 30%, #41d1ff 60%);
-        --purple_text_color: #747bff;
-        --text_bg_color: rgb(121 163 231);
-        --item_bg_color: rgba(249, 250, 251, 0.42);
-        --item_hover_color: rgba(244, 245, 246, 0.8);
-        --item_left_title_color: #000000;
-        --item_left_text_color: #494949;
-        --footer_text_color: #ffffff;
-        --left_tag_item: #c7e1fa;
-        --card_filter: 0px;
-        --back_filter: 20px;
-        --back_filter_color: #00000030;
-        --fill: #000000;
-    }
-</style>
-<style>
-    .zyyo-main {
-        max-width: 1100px;
-    }
-</style>
+
 
 <body>
-    <div class="zyyo-filter"></div>
-    <div class="zyyo-main">
-        <div class="zyyo-left">
-            <div class="logo" style="background-image: url(./static/img/logo.png);">
-                <img style="position: absolute;top:-15%;left:-10%;width: 120%; aspect-ratio: 1/1;" src="./static/img/logokuang.png">
+    <div id="app" class="page" data-v-app="">
+        <div class="page-cont">
+            <div class="head-bar">
             </div>
-            <div class="left-div left-des">
-                <div class="left-des-item"><svg t="1705773709627" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1478"><path d="M512 249.976471c-99.388235 0-180.705882 81.317647-180.705882 180.705882s81.317647 180.705882 180.705882 180.705882 180.705882-81.317647 180.705882-180.705882-81.317647-180.705882-180.705882-180.705882z m0 301.17647c-66.258824 0-120.470588-54.211765-120.470588-120.470588s54.211765-120.470588 120.470588-120.470588 120.470588 54.211765 120.470588 120.470588-54.211765 120.470588-120.470588 120.470588z" p-id="1479"></path><path d="M512 39.152941c-216.847059 0-391.529412 174.682353-391.529412 391.529412 0 349.364706 391.529412 572.235294 391.529412 572.235294s391.529412-222.870588 391.529412-572.235294c0-216.847059-174.682353-391.529412-391.529412-391.529412z m0 891.482353C424.658824 873.411765 180.705882 686.682353 180.705882 430.682353c0-183.717647 147.576471-331.294118 331.294118-331.294118s331.294118 147.576471 331.294118 331.294118c0 256-243.952941 442.729412-331.294118 499.952941z" p-id="1480"></path></svg>China
-                </div>
-                <div class="left-des-item"><svg t="1705773906032" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2474"><path d="M729.6 234.666667H294.4V157.866667a51.2 51.2 0 0 1 51.2-51.2h332.8a51.2 51.2 0 0 1 51.2 51.2v76.8z m179.2 51.2a51.2 51.2 0 0 1 51.2 51.2v512a51.2 51.2 0 0 1-51.2 51.2H115.2a51.2 51.2 0 0 1-51.2-51.2v-512a51.2 51.2 0 0 1 51.2-51.2h793.557333z m-768 172.032c0 16.384 13.312 29.696 29.696 29.696h683.008a29.696 29.696 0 1 0 0-59.392H170.410667a29.696 29.696 0 0 0-29.696 29.696z m252.416 118.784c0 16.384 13.312 29.696 29.696 29.696h178.176a29.696 29.696 0 1 0 0-59.392H422.912a29.738667 29.738667 0 0 0-29.696 29.696z"  p-id="2475"></path></svg>苏松丶科技
-                </div>
-            </div>
-            <div class="left-div left-tag">
-                <div class="left-tag-item">BV
-                </div>
-                <div class="left-tag-item">名爵
-                </div>
-                <div class="left-tag-item">网页
-                </div>
-                <div class="left-tag-item">波场
-                </div>
-                <div class="left-tag-item">教学
-                </div>
-                <div class="left-tag-item">咨询
-                </div>
-                <div class="left-tag-item">技术
-                </div>
-                <div class="left-tag-item">实用
-                </div>
-                <div class="left-tag-item">娱乐 </div>
-            </div>
-            <div class="left-div left-time">
-                <ul id="line">
-                    <li>
-                        <div class="focus"></div>
-                        <div>远程协助！
+
+            <img src="./skin/lb.webp" class="responsive-img">
+
+            <div class="cont-box" style="margin-top: -18px;">
+
+                <div class="notice-bar">
+                    <img class="img" src="./skin/icon1.webp">
+                    <div class="msg-bar">
+                        <div class="marquee-container">
+                            <div class="marquee">
+                                欢迎来到和天下俱乐部，本平台已飞单至官方，请各位老板放心娱乐，有任何问题，请联系网页在线客服！名爵房间号:215275！名爵房间:215275！MJ房间号:215275！
+                            </div>
                         </div>
-                        <div>2025.09.10</div>
-                    </li>
-                    <li>
-                        <div class="focus"></div>
-                        <div>苏松科技！
+                    </div>
+                </div>
+                <div class="app-box">
+                    <a href="javascript:;">
+              <img src="./skin/03e415ea274147be9de036e938fc02158.webp">
+            </a>
+                    <a href="javascript:;">
+              <img src="./skin/6ee70038418c4a5c951fca66db9ed086.webp">
+            </a>
+                    <a href="javascript:;">
+               <img src="./skin/2416b90c812b4668aec2cea16b114e6c.webp">
+              </a>
+                    <a href="javascript:;">
+               <img src="./skin/6af43908668440ee8ff2eaa9f82d08a3.webp">
+            </a>
+                </div>
+                <div class="pay-box">
+                    <img src="./skin/img1.webp">
+                </div>
+                <div class="app-list">
+                    
+                    <div class="app-item">
+                        <div class="info-box">
+                            <div class="app-icon">
+                                <img src="./static/upload/image/20250327/1743067939459295.webp" alt="">
+                            </div>
+                            <div class="app-info">
+                                <div class="top-info">
+                                    <div class="info">
+                                        <div class="name">
+                                            名爵 APP
+                                        </div>
+                                        <div class="link">
+                                        <div class="name">
+                                            房间:215275
+                                        </div>
+                                            <a href="javascript:;">
+                          
+
+                        </a>
+                                            <a href="javascript:;">
+                            
+
+                            
+                          </a>
+                                            <a href="javascript:;">
+                          
+                        </a>
+                                        </div>
+                                    </div>
+                                    <a class="active" href="fl.html">
+                      <img src="./skin/img2.webp" alt="">
+                    </a>
+                                </div>
+                                <div class="label-list">
+                                    <a href="javascript:;" class="label">
+                      澳洲幸运5
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      极速赛车
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      极速飞艇
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      极速时时彩
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      澳洲幸运10
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      幸运飞艇
+                    </a>
+                                </div>
+                            </div>
+                            
                         </div>
-                        <div>2025.09.10</div>
-                    </li>
-                    <li>
-                        <div class="focus"></div>
-                        <div>专业团队！
+                        <div class="btn-box">
+                            <a class="btn" href="#" id="link19">
+                  <img src="./skin/icon6.webp">
+                  <span class="download-text" >
+    下载APP
+                  </span>
+                </a>
+                            <a class="btn" href="#" id="kefu19">
+                  <img src="./skin/icon7.webp">
+                  <span class="download-text">
+                    在线客服  
+                  </span>
+                </a>
                         </div>
-                        <div>2025.09.10</div>
-                    </li>
-                    <li>
-                        <div class="focus"></div>
-                        <div>开群指导！</div>
-                        <div>2025.09.10</div>
-                    </li>
-                </ul>
+                    </div>
+                    <div id="aaa19" style="display: none;">
+                        <view class="nut-overlay" style="transition-duration: 0.3s; z-index: 2001;"></view>
+                        <view class="nut-popup nut-popup--center" style="z-index: 2009; transition-duration: 0.3s;">
+                            <div class="dailog-popup download">
+                                <div class="close" id="guanbi19"></div>
+                                <div class="title"></div>
+                                <div class="line"></div>
+                                <div class="btn-list"><a class="btn" href="tzmjxz.html"><img src="./images/icon9.webp" alt=""><span>  名爵 APP安卓官方下载</span></a><a class="btn" href="https://bv02.cc/mjpg1xz.html"><img src="./images/icon9.webp" alt=""><span>  名爵 APP苹果直装下载</span></a><a class="btn" href="https://www.mjweb217.xyz/"><img src="./images/icon10.webp" alt=""><span>  名爵H5登录</span></a>
+                                    </div>
+                            </div>
+                        </view>
+                    </div>
+                    <script>
+                        const link19 = document.getElementById('link19');
+                        const aaa19 = document.getElementById('aaa19');
+                        link19.addEventListener('click', function(event) {
+                            event.preventDefault();
+                            aaa19.style.display = 'block';
+                        });
+                        const closeButton19 = document.getElementById('guanbi19');
+                        const content19 = document.getElementById('aaa19');
+                        closeButton19.addEventListener('click', function() {
+                            content19.style.display = 'none';
+                        });
+                    </script>
+                    <div id="kefudiv19" style="display: none;">
+                        <view class="nut-overlay" style="transition-duration: 0.3s; z-index: 2008;"></view>
+                        <view class="nut-popup nut-popup--center" style="z-index: 2009; transition-duration: 0.3s;">
+                            <div class="dailog-popup kf" style="background: url(./skin/bg4s.webp) 0% 0% / 100% 100% no-repeat; position: relative;">
+                                <div class="close" id="guanbib19"></div>
+                                <div class="title"></div>
+                                <div class="line"></div>
+                                <div class="kf-list"><a class="kf-item" href="https://tawk.to/chat/6b09568113efb03cb1ad5fe9/1k8e7jra7" target="_blank"><img class="icon1" src="./skin/0544aa35b27947c89122b31183d19d04.webp" alt=""><div class="cont"><p class="name">复制安全码</p><p class="desc">快速、便捷、及时提供沟通～</p></div><img class="icon2" src="./skin/icon14.webp" alt=""></a>
+                                    <a class="kf-item" href="javascript:;"><img class="icon1" src="./skin/qq.webp" alt="">
+                                        <div class="cont">
+                                            <p class="name">QQ：</p>
+                                            <p class="desc">一对一沟通高效解决问题～</p>
+                                        </div><img class="icon2" src="./skin/icon15.webp"></a>
+                                </div>
+                            </div>
+                        </view>
+                    </div>
+                    <script>
+                        const kefu19 = document.getElementById('kefu19');
+                        const kefudiv19 = document.getElementById('kefudiv19');
+                        if (kefu19) {
+                            kefu19.addEventListener('click', function(event) {
+                                event.preventDefault();
+                                // 跳转到百度
+                                window.location.href = 'https://tawk.to/chat/6b09568113efb03cb1ad5fe9/1k8e7jra7';
+                            });
+                        }
+                    </script>
+                   
+                   
+                    <div class="app-item">
+                        <div class="info-box">
+                            <div class="app-icon">
+                                <img src="./static/upload/image/20250327/1743067973965241.webp" alt="">
+                            </div>
+                            <div class="app-info">
+                                <div class="top-info">
+                                    <div class="info">
+                                        <div class="name">
+                                            168 开奖网
+                                        </div>
+                                        <div class="link">
+                                            <a href="javascript:;">
+                          
+                        </a>
+                                            <a href="javascript:;">
+                          认准和天下俱乐部,联系在线客服
+                        </a>
+                                        </div>
+                                    </div>
+                                    <a class="active" href="fl.html">
+                      <img src="./skin/img2.webp" alt="">
+                    </a>
+                                </div>
+                                <div class="label-list">
+                                    <a href="javascript:;" class="label">
+                      澳洲幸运5
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      极速赛车
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      极速飞艇
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      极速时时彩
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      澳洲幸运10
+                    </a>
+                                    <a href="javascript:;" class="label">
+                      幸运飞艇
+                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="btn-box">
+                            <a class="btn" href="#" id="link21">
+                  <img src="./skin/icon15.webp">
+                  <span class="download-text">
+                   进入168开奖网
+                  </span>
+                </a>
+                            <a class="btn" href="#" id="kefu21">
+                  <img src="./skin/icon7.webp">
+                  <span class="download-text">
+                    在线客服
+                  </span>
+                </a>
+                        </div>
+                    </div>
+                    <div id="aaa21" style="display: none;">
+                        <view class="nut-overlay" style="transition-duration: 0.3s; z-index: 2001;"></view>
+                        <view class="nut-popup nut-popup--center" style="z-index: 2009; transition-duration: 0.3s;">
+                            <div class="dailog-popup download">
+                                <div class="close" id="guanbi21"></div>
+                                <div class="title"></div>
+                                <div class="line"></div>
+                                <div class="btn-list"><a class="btn" href="https://1689437.com/"><img src="./images/icon9.webp" alt=""><span>  168 开奖网苹果官方下载</span></a><a class="btn" href="https://1689437.com/"><img src="./images/icon10.webp" alt=""><span>  168 开奖网安卓官方下载</span></a>
+                                    <a class="btn" id="apppg21"><img src="./images/icon11.webp" alt=""><span>  168 开奖网苹果安装教程</span></a><a class="btn" id="anzhuo21"><img src="./images/icon11.webp" alt=""><span>  168 开奖网安卓安装教程</span></a></div>
+                            </div>
+                        </view>
+                    </div>
+                    <script>
+                        const aaa21 = document.getElementById('aaa21');
+                        const link21 = document.getElementById('link21');
+                        if (link21) {
+                            link21.addEventListener('click', function(event) {
+                                event.preventDefault();
+                                // 跳转到百度
+                                window.location.href = 'https://1689437.com/';
+                            });
+                        }
+                    </script>
+                    <div id="kefudiv21" style="display: none;">
+                        <view class="nut-overlay" style="transition-duration: 0.3s; z-index: 2008;"></view>
+                        <view class="nut-popup nut-popup--center" style="z-index: 2009; transition-duration: 0.3s;">
+                            <div class="dailog-popup kf" style="background: url(./skin/bg4s.webp) 0% 0% / 100% 100% no-repeat; position: relative;">
+                                <div class="close" id="guanbib21"></div>
+                                <div class="title"></div>
+                                <div class="line"></div>
+                                <div class="kf-list"><a class="kf-item" href="https://tawk.to/chat/6b09568113efb03cb1ad5fe9/1k8e7jra7" target="_blank"><img class="icon1" src="./skin/0544aa35b27947c89122b31183d19d04.webp" alt=""><div class="cont"><p class="name">在线客服</p><p class="desc">快速、便捷、及时提供沟通～</p></div><img class="icon2" src="./skin/icon14.webp" alt=""></a>
+                                    <a class="kf-item" href="javascript:;"><img class="icon1" src="./skin/qq.webp" alt="">
+                                        <div class="cont">
+                                            <p class="name">QQ：</p>
+                                            <p class="desc">一对一沟通高效解决问题～</p>
+                                        </div><img class="icon2" src="./skin/icon15.webp"></a>
+                                </div>
+                            </div>
+                        </view>
+                    </div>
+
+                    <script>
+                        const kefu21 = document.getElementById('kefu21');
+                        const kefudiv21 = document.getElementById('kefudiv21');
+                        if (kefu21) {
+                            kefu21.addEventListener('click', function(event) {
+                                event.preventDefault();
+                                // 跳转到百度
+                                window.location.href = 'https://tawk.to/chat/6b09568113efb03cb1ad5fe9/1k8e7jra7';
+                            });
+                        }
+                    </script>
+                </div>
             </div>
         </div>
-        <div class="zyyo-right">
-            <header>
-                <div class="index-logo" style="background-image: url(./static/img/logo.png);">
-                    <img style="position: absolute;top:-15%;left:-10%;width: 120%; aspect-ratio: 1/1;" src="./static/img/logokuang.png">
-                </div>
-                <div class="welcome">
-                    Hello 欢迎进入
-                </div>
-                <div class="welcome">
-                    <span class="gradientText">      
-                        苏松丶科技 91彩娱乐						</span>
-                </div>
-                <div class="description"> 🔥 <span class="purpleText">建议手机端查看本网页！</span>
-                </div>
-                <div class="description">🔹 <span class="purpleText">资料，制作网页, 爬虫料</span>
-                </div>
-                <div class="description">🔹 <span class="purpleText">名爵飞天BV行业技术支持</span>
-                </div>
-                <div class="description">🔹 <span class="purpleText">祝老板多多盈利</span>
-                </div>
-                <div class="title"><svg t="1705257422086" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1891">
-                        <path d="M629.333333 202.666667v213.333333h277.333334v448h-512v-213.333333h-277.333334v-448h512z m213.333334 277.333333h-213.333334v170.666667h-170.666666v149.333333h384v-320z m-277.333334-213.333333h-384v320h213.333334v-170.666667h170.666666v-149.333333z m0 213.333333h-106.666666v106.666667h106.666666v-106.666667z" p-id="1892"></path>
-                </svg>热门项目与功能推荐</div>
-                <div class="projectList">
-                <a class="projectItem b" target="_blank" href="mb1.html">
-                    <div class="projectItemLeft">
-                        <span class="purpleText">热门项目</span>
-                        <span class="purpleText">BV大疆名爵等导航页</span>
-                        <p>🔥价格800-1000元一年</p>
-                    </div>
-                    <div class="projectItemRight">
-                        <img src="./static/img/favicon.ico" alt="">
-                    </div>
-                </a>
-                       <a class="projectItem b" target="_blank" href="">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">苏松科技的朋友圈</span>
-                            <span class="purpleText"></span>
-                            <p>🔥点击进入查看</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                       <a class="projectItem b" target="_blank" href="tp.html">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">91彩娱乐</span><br>
-                            <span class="purpleText">全网最高待遇招商</span>
-                            <p>🔥点击进入</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                       <a class="projectItem b" target="_blank" href="">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">飞单机器人免费使用</span>
-                            <p>联系客服获取资格</p>
-                            <p></p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                </div>
-                <div class="iconContainer">
-                </div>
-            </header>
-            <content>
-                <div class="title"><svg t="1705257422086" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1891">
-                        <path d="M629.333333 202.666667v213.333333h277.333334v448h-512v-213.333333h-277.333334v-448h512z m213.333334 277.333333h-213.333334v170.666667h-170.666666v149.333333h384v-320z m-277.333334-213.333333h-384v320h213.333334v-170.666667h170.666666v-149.333333z m0 213.333333h-106.666666v106.666667h106.666666v-106.666667z" p-id="1892"></path>
-                    </svg>房主业务 </div>
-                <div class="projectList">
-                    <a class="projectItem b" target="_blank" href="">
-                        <div class="projectItemLeft">
-                            <h1>电脑Todesk远程协助</h1>
-                            <p>可协助一切电脑问题！先提问题再说价格</p>
-                            <p>🔥价格5-20元</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-                    </a>
-                    <a class="projectItem b" target="_blank" href="">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">BV·名爵·富游·资料</span>
-                            <p>
-                                爬虫料，二手订单
-                            </p>
-                            <p>🔥500条起售单条0.25-0.5元</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                    <a class="projectItem b" target="_blank" href="https://91yun.pro/">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">91智能云挂机</span><br>
-                            <span class="purpleText">详情联系客服</span>
-
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                    <a class="projectItem b" target="_blank" href="mb1.html">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">BV·名爵·富游·导航</span>
-                            <p>（包维护，不包域名）点击查看模板
-                                （带在线客服）
-
-                            </p>
-                            <p>🔥价格800-1000元一年</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-
-
-                </div>
-                <div class="title"><svg t="1705257422086" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1891">
-                    <path d="M629.333333 202.666667v213.333333h277.333334v448h-512v-213.333333h-277.333334v-448h512z m213.333334 277.333333h-213.333334v170.666667h-170.666666v149.333333h384v-320z m-277.333334-213.333333h-384v320h213.333334v-170.666667h170.666666v-149.333333z m0 213.333333h-106.666666v106.666667h106.666666v-106.666667z" p-id="1892"></path>
-                </svg>联系方式 </div>
-            <div class="projectList">
-                <a class="projectItem a" target="_blank" href="https://t.me/cyl917">
-                    <div class="projectItemLeft">
-                        <span class="purpleText">主要使用飞机电报@Ssms0304</span><br>
-                        <span class="purpleText">点击进入飞机频道</span>
-                    </div>
-                    <div class="projectItemRight">
-                        <img src="./static/img/favicon.ico" alt="">
-                    </div>
-                </a>
-                                <a class="projectItem a" target="_blank" href="https://t.me/cyl917">
-                    <div class="projectItemLeft">
-                        <span class="purpleText">QQ联系</span><br>
-                        <span class="purpleText">3555408332</span>
-                    </div>
-                    <div class="projectItemRight">
-                        <img src="./static/img/favicon.ico" alt="">
-                    </div>
-                </a>
-                
-            
-                <a class="projectItem a" target="_blank" href="https://tawk.to/chat/68c130e32d363c192cba5028/1j4padv8r">
-                    <div class="projectItemLeft">
-                        <span class="purpleText">在线客服</span><br>
-                        <span class="purpleText">点击进入</span>
-                    </div>
-                    <div class="projectItemRight">
-                        <img src="./static/img/favicon.ico" alt="">
-                    </div>
-                </a>
+        <div class="course-dialog show" id="dialog" style="display: none;">
+            <div id="dialogBg" class="bg"></div>
+            <div id="dialogCentera" class="center">
+                <div class="line"></div>
+                <div class="imgModel" id="iosImg">
+                    <div class="teachTitle">苹果安装教程</div><img src="./skin/783d34c4e5fd44b5837e74c2a67fb248.webp"></div>
             </div>
-                <div id="skill" class="title">
-                    <svg t="1705257823317" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7833">
-                        <path d="M395.765333 586.570667h-171.733333c-22.421333 0-37.888-22.442667-29.909333-43.381334L364.768 95.274667A32 32 0 0 1 394.666667 74.666667h287.957333c22.72 0 38.208 23.018667 29.632 44.064l-99.36 243.882666h187.050667c27.509333 0 42.186667 32.426667 24.042666 53.098667l-458.602666 522.56c-22.293333 25.408-63.626667 3.392-54.976-29.28l85.354666-322.421333zM416.714667 138.666667L270.453333 522.581333h166.869334a32 32 0 0 1 30.933333 40.181334l-61.130667 230.954666 322.176-367.114666H565.312c-22.72 0-38.208-23.018667-29.632-44.064l99.36-243.882667H416.714667z" p-id="7834"></path>
-                    </svg> 玩家业务
-                </div>
-                <div class="projectList">
-                    <a class="projectItem b" target="_blank" href="https://s958.vip/">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">线上自玩</span>
-                            <p>
-
-                            </p>
-                            <p></p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                                        <a class="projectItem b" target="_blank" href="https://s958.vip/">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">信誉老台</span>
-                            <p>
-
-                            </p>
-                            <p></p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                                        <a class="projectItem b" target="_blank" href="https://s958.vip/">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">出款无忧</span>
-                            <p>
-
-                            </p>
-                            <p></p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                                        <a class="projectItem b" target="_blank" href="https://s958.vip/">
-                        <div class="projectItemLeft">
-                            <span class="purpleText">满水满赔 </span>
-                            <p>
-
-                            </p>
-                            <p></p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                    <a class="projectItem b" target="_blank" href="http://rdwa4p3p.rcwvvw2ewa.com/">
-                        <div class="projectItemLeft">
-                            <h1>BV网页入口</h1>
-                            <p>点击即玩</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                    <a class="projectItem b" target="_blank" href="https://mjweb70.xyz/">
-                        <div class="projectItemLeft">
-                            <h1>名爵网页入口</h1>
-                            <p>点击即玩</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-
-                    <a class="projectItem b" target="_blank" href="https://sakura-cat1.com/register?code=VOJwbR0v">
-                        <div class="projectItemLeft">
-                            <h1>VPN推荐</h1>
-                            <p>点击注册</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-
-                    <a class="projectItem b" target="_blank" href="https://dmv1z6.com/">
-                        <div class="projectItemLeft">
-                            <h1>看电影网页入口</h1>
-                            <p>点击即看</p>
-                        </div>
-                        <div class="projectItemRight">
-                            <img src="./static/img/favicon.ico" alt="">
-                        </div>
-
-                    </a>
-                </div>
-                
-            </content>
+        </div>
+        <div class="course-dialog show" id="dialogAn" style="display: none;">
+            <div id="dialogBg" class="bg"></div>
+            <div id="dialogCenter" class="center">
+                <div class="line"></div>
+                <div class="imgModel" id="iosImg">
+                    <div class="teachTitle">安卓安装教程</div><img src="./skin/f360cbbdcbd44c33947db87fcad1b210.webp"></div>
+            </div>
         </div>
     </div>
+    <script>
+        const showContentLinks = document.querySelectorAll('[id^="apppg"]');
+        const anzhuo = document.querySelectorAll('[id^="anzhuo"]');
+        const dialog = document.getElementById('dialog');
+        const dialogAn = document.getElementById('dialogAn');
+        const dialogCenter = dialog;
+        const dialogCentera = dialogAn;
+        showContentLinks.forEach(showContentLink => {
+            showContentLink.addEventListener('click', function(event) {
+                event.stopPropagation();
+                dialog.style.display = 'block';
+            });
+        });
+
+        anzhuo.forEach(showContentLink => {
+            showContentLink.addEventListener('click', function(event) {
+                event.stopPropagation();
+                dialogAn.style.display = 'block';
+            });
+        });
+
+        document.addEventListener('click', function() {
+            dialog.style.display = 'none';
+            dialogAn.style.display = 'none';
+
+        });
+    </script>
+   <style>
+    /* 基础样式重置 */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background: url('') no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+        overflow: hidden;
+        font-family: Arial, "Microsoft Yahei", sans-serif;
+    }
+
+    /* 右上角链接容器 */
+    .top-links {
+        position: absolute;
+        top: 3%;
+        right: 3%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-width: 40%;
+    }
+
+    /* 右下角客服链接 - 已修改为固定定位并垂直居中 */
+    .bottom-link {
+        position: fixed;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        animation: float 2s ease-in-out infinite;
+        z-index: 1000; /* 确保图标在所有元素上方 */
+    }
+
+    /* 图片链接通用样式 */
+    .image-link {
+        display: block;
+        transition: all 0.3s ease;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .image-link img {
+        width: 150px;
+        height: auto;
+        border-radius: 8px;
+    }
+
+    /* 悬停效果 */
+    .image-link:hover {
+        transform: scale(1.1); /* 修正缩放值，避免过大 */
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    }
+
+    /* 浮动动画 */
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(-50%) translateY(0);
+        }
+        50% {
+            transform: translateY(-50%) translateY(-10px);
+        }
+    }
+
+    /* 手机端适配 */
+    @media (max-width: 768px) {
+        .top-links {
+            gap: 10px;
+            max-width: 60%;
+        }
+        .bottom-link {
+            right: 10px;
+        }
+        .bottom-link img {
+            width: 100px !important;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .top-links {
+            gap: 20px;
+        }
+    }
+</style>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"93b76891fde991b3","version":"2025.4.0-1-g37f21b1","r":1,"token":"5a58923ea5924829b6a8f22fe963063a","serverTiming":{"name":{"cfExtPri":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}}}'
+        crossorigin="anonymous"></script>
+    <!-- 右下角客服链接 -->
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b09568113efb03cb1ad5fe9/1k8e7jra7';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
-<script src="./static/js/script.js">
-</script>
-<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-<script>
-    LA.init({
-        id: "KFqltKSkJgQTGD9l",
-        ck: "KFqltKSkJgQTGD9l"
-    })
-</script>
 
 </html>
